@@ -60,6 +60,7 @@ h1{font-size:28px;color:#c980f2;margin:0 0 4px}
 a.button{display:block;text-align:center;padding:14px;border-radius:12px;background:#c980f2;color:#14101f;font-weight:600;text-decoration:none;margin:12px 0 4px}
 .v{font:600 20px ui-monospace,Menlo,monospace;color:#72e0aa;user-select:all}
 .muted{color:#b6abd0;font-size:15px}
+.copy{font:600 15px -apple-system,system-ui,sans-serif;padding:4px 12px;margin-left:8px;border-radius:8px;border:1px solid #c980f2;background:transparent;color:#c980f2;vertical-align:2px}
 </style></head><body>
 <h1>wraith</h1>
 {{if .Allowed}}
@@ -68,8 +69,33 @@ a.button{display:block;text-align:center;padding:14px;border-radius:12px;backgro
 <a class="button" href="/ca">Download the certificate</a></div>
 <div class="step"><span class="n">2</span>Open <b>Settings</b>, tap <b>Profile Downloaded</b> and <b>Install</b>. Then in <b>General › About › Certificate Trust Settings</b>, turn on <b>wraith CA</b>. Steps 1 and 2 are needed once per device.</div>
 {{end}}<div class="step"><span class="n">{{if .CA}}3{{else}}1{{end}}</span>In <b>Settings › Wi-Fi</b>, tap ⓘ next to your network, then <b>Configure Proxy › Manual</b>:
-<p>Server <span class="v">{{.Host}}</span><br>Port <span class="v">{{.Port}}</span></p></div>
+<p>Server <span class="v">{{.Host}}</span><button class="copy" type="button" data-copy="{{.Host}}">Copy</button><br>Port <span class="v">{{.Port}}</span><button class="copy" type="button" data-copy="{{.Port}}">Copy</button></p></div>
 <p class="muted">Set Configure Proxy back to Off when wraith is not running, or this device loses its connection.</p>
+<script>
+// The page is plain HTTP on the local network, so navigator.clipboard is missing
+// there (it needs a secure context): copy through a selected, off-screen textarea.
+document.querySelectorAll("[data-copy]").forEach(function (b) {
+  b.addEventListener("click", function () {
+    var text = b.getAttribute("data-copy"), ok = false;
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text);
+      ok = true;
+    } else {
+      var t = document.createElement("textarea");
+      t.value = text;
+      t.style.cssText = "position:fixed;top:0;left:0;opacity:0;font-size:16px";
+      document.body.appendChild(t);
+      t.focus();
+      t.setSelectionRange(0, text.length);
+      try { ok = document.execCommand("copy"); } catch (e) {}
+      t.blur();
+      document.body.removeChild(t);
+    }
+    b.textContent = ok ? "Copied" : "Copy failed";
+    setTimeout(function () { b.textContent = "Copy"; }, 1500);
+  });
+});
+</script>
 {{else}}
 <p>To use wraith from this device, scan the QR code in wraith's window on the Mac with the Camera.</p>
 {{end}}
