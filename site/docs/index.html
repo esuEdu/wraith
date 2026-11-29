@@ -134,7 +134,7 @@ make build
         <ol>
           <li>Scan the QR code with the iPhone's Camera and open the link. The device is now allowed, and the page shows the rest.</li>
           <li>Tap <strong>Download the certificate</strong>, install it from Settings › Profile Downloaded, then turn on full trust for <strong>wraith CA</strong> in Settings › General › About › Certificate Trust Settings. Once per device.</li>
-          <li>In Settings › Wi-Fi, tap ⓘ next to the network, then Configure Proxy › Manual, and enter the server and port the page shows.</li>
+          <li>In Settings › Wi-Fi, tap ⓘ next to the network, then Configure Proxy › Manual, and enter the server and port the page shows. <strong>Copy</strong> beside each puts it on the clipboard.</li>
         </ol>
         <p>Turn the proxy off on the device when wraith is not running, or it loses its connection.</p>
         <p>A phone has no process wraith can ask, so each request from it is labelled with the app its <code>User-Agent</code> names: <code>Shop/2.3 CFNetwork/… Darwin/…</code> shows as <code>device 192.168.0.23 · Shop</code>, a browser User-Agent as <code>Safari</code> or <code>web view</code>. Filter on it with <kbd>/</kbd>, e.g. <code>/Shop</code>. It is a hint, not proof: an app may send any User-Agent, and a tunnel that is not decrypted shows only what its CONNECT request said.</p>

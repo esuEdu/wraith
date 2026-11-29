@@ -550,7 +550,7 @@ func TestS2_6_ADeviceWithoutTheKeyGetsOnlyTheSetupPage(t *testing.T) {
 	if code, body := do("GET", "/?key=nope"); code != 200 || !strings.Contains(body, "scan the QR code") || unlocked.Load() {
 		t.Fatalf("setup page with a wrong key: %d %q", code, body)
 	}
-	if code, body := do("GET", "/?key=k3y"); code != 200 || !strings.Contains(body, `href="/ca"`) || !strings.Contains(body, "192.168.1.5") && !strings.Contains(body, "example.com") {
+	if code, body := do("GET", "/?key=k3y"); code != 200 || !strings.Contains(body, `href="/ca"`) || !strings.Contains(body, `data-copy="example.com"`) || !strings.Contains(body, `data-copy="80"`) {
 		t.Fatalf("setup page with the key: %d %q", code, body)
 	}
 	if code, body := do("GET", "/ca"); code != 200 || body != "PEM" {
